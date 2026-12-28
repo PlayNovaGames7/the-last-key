@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>PlayNovaGames — Play Beyond Limits</title>
+<style>
+:root{--bg:#080b14;--panel:#111827;--panel2:#151e30;--text:#f7f8fc;--muted:#9aa6bb;--line:#273247;--cyan:#55e6ff;--purple:#9b7bff;--pink:#ff5da2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#26204d 0,transparent 34%),radial-gradient(ellipse at 0% 25%,#102a3b 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.logo{font-size:22px;font-weight:950;letter-spacing:-.8px}.logo span{color:var(--cyan)}.navlinks{display:flex;gap:26px;color:#c2cadd;font-size:14px}.navlinks a:hover{color:var(--cyan)}
+.navbtn,.playbtn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:11px;padding:11px 17px;font-weight:800;color:#071018;background:linear-gradient(100deg,var(--cyan),#9af5e5);cursor:pointer}
+.hero{padding:72px 0 54px;display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #55e6ff55;background:#55e6ff12;color:var(--cyan);padding:7px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(42px,6.5vw,76px);line-height:.99;letter-spacing:-3.5px;margin:20px 0 18px}.gradient{background:linear-gradient(90deg,#fff 5%,var(--cyan) 55%,#b39aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:17px;line-height:1.7;max-width:530px}.heroactions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.secondary{border:1px solid #3b4963;background:#111827;color:#f5f7ff;border-radius:11px;padding:11px 17px;font-weight:750}
+.feature{position:relative;min-height:330px;border:1px solid #ffffff20;border-radius:25px;overflow:hidden;background:linear-gradient(145deg,#202e45,#111522 65%,#301b3a);box-shadow:0 25px 80px #0008;display:flex;align-items:end;padding:24px}
+.feature:before{content:"";position:absolute;width:290px;height:290px;border-radius:50%;right:5%;top:-15%;background:radial-gradient(circle,#8d4cffaa,transparent 68%);filter:blur(10px)}
+moon{}
+.portal{position:absolute;right:18%;top:12%;width:190px;height:230px;border:8px solid #8e7bff;border-bottom:0;border-radius:100px 100px 0 0;box-shadow:0 0 24px #a48aff, inset 0 0 30px #a48aff77;transform:perspective(500px) rotateY(-14deg)}
+.portal:after{content:"";position:absolute;inset:14px 10px 0;border-radius:100px 100px 0 0;background:linear-gradient(150deg,#6c53b5aa,#1ad8e455,transparent)}
+.featurecopy{position:relative;z-index:2}.featurecopy small{color:#c3b6ff;letter-spacing:2px;font-weight:800}.featurecopy h2{font-size:30px;margin:7px 0}.featurecopy p{color:#c5ccda;margin:0}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:20px 0 18px}.sectionhead h2{font-size:27px;margin:0;letter-spacing:-.7px}.sectionhead p{color:var(--muted);margin:6px 0 0;font-size:14px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:70px}
+.card{background:linear-gradient(155deg,#151e2e,#0e1420);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}.card:hover{transform:translateY(-5px);border-color:#55e6ff88;box-shadow:0 14px 35px #0006}
+.thumb{height:180px;position:relative;display:grid;place-items:center;overflow:hidden}
+.horror{background:radial-gradient(circle at 50% 38%,#753142,#291723 42%,#10131d 80%)}
+.horror .door{width:100px;height:145px;border:5px solid #77505a;border-bottom:0;border-radius:55px 55px 0 0;background:linear-gradient(#20111c,#080b12);box-shadow:0 0 35px #f0446844;position:relative}
+.horror .door:after{content:"";position:absolute;right:13px;top:72px;width:7px;height:7px;border-radius:50%;background:#f6c76d;box-shadow:0 0 12px #ffc85e}
+.coming{background:radial-gradient(circle at 50% 40%,#284b70,#111827 72%)}
+.coming .symbol{font-size:66px;filter:drop-shadow(0 0 18px #55e6ff88)}
+.tag{position:absolute;top:13px;left:13px;background:#080b14cc;border:1px solid #ffffff24;border-radius:999px;padding:6px 9px;font-size:10px;letter-spacing:1px;font-weight:850;color:#cbd5e1}
+.cardbody{padding:17px;display:flex;flex-direction:column;flex:1}.cardbody h3{margin:0 0 7px;font-size:19px}.cardbody p{margin:0;color:var(--muted);font-size:13px;line-height:1.55;min-height:42px}.cardfoot{display:flex;align-items:center;justify-content:space-between;margin-top:18px}.status{font-size:11px;color:#8fa0b9}.smallplay{background:#1c2b3d;color:var(--cyan);border:1px solid #3c5872;padding:9px 13px;border-radius:9px;font-weight:800;font-size:12px}
+.note{margin:0 0 58px;padding:18px 20px;border:1px solid #ffffff17;border-radius:14px;background:#ffffff06;color:#aab5c8;font-size:13px;line-height:1.6}
+footer{border-top:1px solid #ffffff17;padding:24px 0 34px;color:#7f8ba1;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.feature{min-height:260px}.games{grid-template-columns:repeat(2,1fr)}.navlinks{gap:13px}}
+@media(max-width:560px){.wrap{width:min(100% - 26px,1160px)}nav{height:65px}.navlinks{display:none}h1{letter-spacing:-2px}.games{grid-template-columns:1fr}.thumb{height:190px}.hero{gap:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#">PLAYNOVA<span>GAMES</span></a>
+  <div class="navlinks"><a href="#games">Games</a><a href="#about">About</a></div>
+  <a class="navbtn" href="#games">PLAY NOW ↗</a>
+</nav>
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">✦ YOUR NEXT PLAY STARTS HERE</div>
+    <h1>PLAY BEYOND<br><span class="gradient">LIMITS.</span></h1>
+    <p class="lead">Jump into quick challenges, eerie adventures and more. Discover your next favourite game — right in your browser.</p>
+    <div class="heroactions"><a class="playbtn" href="#games">Explore games&nbsp; →</a><a class="secondary" href="#about">About PlayNova</a></div>
+  </div>
+  <div class="feature">
+    <div class="portal"></div>
+    <div class="featurecopy"><small>FEATURED EXPERIENCE</small><h2>Enter the unknown.</h2><p>One house. Three keys. Can you escape?</p></div>
+  </div>
+</section>
+<section id="games">
+  <div class="sectionhead"><div><h2>Explore games</h2><p>Pick a game and start playing instantly.</p></div></div>
+  <div class="games">
+    <article class="card">
+      <div class="thumb horror"><span class="tag">HORROR · ADVENTURE</span><div class="door"></div></div>
+      <div class="cardbody"><h3>The Last Key</h3><p>Find three keys, avoid the ghost and escape the haunted house.</p><div class="cardfoot"><span class="status">Playable now</span><a class="smallplay" href="the-last-key.html">PLAY GAME ↗</a></div></div>
+    </article>
+    <article class="card">
+      <div class="thumb coming"><span class="tag">COMING SOON</span><div class="symbol">🏎️</div></div>
+      <div class="cardbody"><h3>Neon Drift</h3><p>Race through glowing city streets and chase the fastest lap.</p><div class="cardfoot"><span class="status">In development</span><span class="smallplay">SOON</span></div></div>
+    </article>
+    <article class="card">
+      <div class="thumb coming"><span class="tag">COMING SOON</span><div class="symbol">🧩</div></div>
+      <div class="cardbody"><h3>Mind Spark</h3><p>Test your logic with quick puzzles and clever challenges.</p><div class="cardfoot"><span class="status">In development</span><span class="smallplay">SOON</span></div></div>
+    </article>
+  </div>
+</section>
+<section id="about" class="note"><strong style="color:#edf5ff">About PlayNovaGames</strong><br>PlayNovaGames is an independent game project. We are starting with original browser experiences and will add more games as they are ready. No app install required for supported browser games.</section>
+</main>
+<footer><span>© 2026 PlayNovaGames. All rights reserved.</span><span>Made for players. Built one game at a time.</span></footer>
+</div>
+</body>
+</html>
